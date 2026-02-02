@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f8;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 16px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      border: none;
+    }
+
+    .add-btn {
+      background: #28a745;
+      color: white;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      border: 1px solid #ddd;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .card p {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    hr {
+      margin: 20px 0;
+    }
+
+    .actions {
+      text-align: right;
+    }
+
+    .edit {
+      background: #007bff;
+      color: white;
+      margin-right: 10px;
+    }
+
+    .delete {
+      background: #d9534f;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Student Management System</h1>
+
+  <!-- ADD / EDIT FORM -->
+  <div class="form-box">
+    <input type="hidden" id="editIndex">
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="number" id="roll" placeholder="Roll Number">
+    <button class="add-btn" onclick="addOrUpdateStudent()">Save Student</button>
+  </div>
+
+  <!-- STUDENT LIST -->
+  <div id="studentList"></div>
+</div>
+
+<script>
+  let students = [
+    { name: "Michael Johnson", roll: 1 },
+    { name: "Emma Williams", roll: 2 }
+  ];
+
+  function displayStudents() {
+    const list = document.getElementById("studentList");
+    list.innerHTML = "";
+
+    students.forEach((student, index) => {
+      list.innerHTML += `
+        <div class="card">
+          <h2>${student.name}</h2>
+          <p>Roll: ${student.roll}</p>
+          <hr>
+          <div class="actions">
+            <button class="edit" onclick="editStudent(${index})">Edit</button>
+            <button class="delete" onclick="deleteStudent(${index})">Delete</button>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  function addOrUpdateStudent() {
+    const name = document.getElementById("name").value;
+    const roll = document.getElementById("roll").value;
+    const editIndex = document.getElementById("editIndex").value;
+
+    if (name === "" || roll === "") {
+      alert("Please fill all fields");
+      return;
+    }
+
+    if (editIndex === "") {
+      students.push({ name, roll });
+    } else {
+      students[editIndex] = { name, roll };
+      document.getElementById("editIndex").value = "";
+    }
+
+    document.getElementById("name").value = "";
+    document.getElementById("roll").value = "";
+
+    displayStudents();
+  }
+
+  function editStudent(index) {
+    document.getElementById("name").value = students[index].name;
+    document.getElementById("roll").value = students[index].roll;
+    document.getElementById("editIndex").value = index;
+  }
+
+  function deleteStudent(index) {
+    if (confirm("Are you sure you want to delete this student?")) {
+      students.splice(index, 1);
+      displayStudents();
+    }
+  }
+
+  displayStudents();
+</script>
+
+</body>
+</html>
+
